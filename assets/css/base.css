@@ -1,0 +1,185 @@
+/* 리셋 · 레이아웃 · 공통 컴포넌트 */
+
+:root {
+  --bg-outer: #e9e6e1;
+  --bg: #fbf9f6;
+  --text: #3f3a36;
+  --text-soft: #7d766f;
+  --line: #e6e0d8;
+  --point: #a8927a;
+  --point-text: #81705e;
+  --point-soft: #f0e9e0;
+  --radius: 14px;
+  --shadow: 0 2px 24px rgba(0, 0, 0, 0.06);
+  --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", system-ui, sans-serif;
+  --font-title: var(--font);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg-outer);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.75;
+  word-break: keep-all;
+  letter-spacing: -0.02em;
+}
+
+img { max-width: 100%; display: block; }
+
+button, input, textarea, select { font: inherit; color: inherit; }
+
+button { cursor: pointer; border: 0; background: none; }
+
+a { color: inherit; }
+
+/* 레이아웃 */
+
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--bg);
+  min-height: 100vh;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.section {
+  padding: 56px 28px;
+  border-top: 1px solid var(--line);
+}
+
+.section:first-of-type { border-top: 0; }
+
+.section__label {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--point-text);
+  text-align: center;
+  margin: 0 0 10px;
+}
+
+.section__title {
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  margin: 0 0 28px;
+}
+
+.center { text-align: center; }
+.muted { color: var(--text-soft); }
+.small { font-size: 13px; }
+
+/* 스크롤 등장 애니메이션 */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* 공통 컴포넌트 */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 14px;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn--full { width: 100%; }
+
+.btn--point {
+  background: var(--point);
+  border-color: var(--point);
+  color: #fff;
+}
+
+.btn-row { display: flex; gap: 8px; }
+.btn-row .btn { flex: 1; }
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.field {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  outline: none;
+}
+
+.field:focus { border-color: var(--point); }
+
+.stack > * + * { margin-top: 10px; }
+
+/* 토스트 */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 12px);
+  background: rgba(30, 27, 24, 0.92);
+  color: #fff;
+  font-size: 13px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 90;
+}
+
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* 갤러리 라이트박스 */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 18, 16, 0.94);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  touch-action: pan-y;
+}
+
+.lightbox.is-on { display: flex; }
+.lightbox img { max-height: 78vh; width: auto; border-radius: 6px; }
+
+.lightbox__close { position: absolute; top: 16px; right: 18px; color: #fff; font-size: 26px; line-height: 1; }
+.lightbox__nav { position: absolute; top: 50%; transform: translateY(-50%); color: #fff; font-size: 30px; padding: 20px 14px; }
+.lightbox__nav--prev { left: 0; }
+.lightbox__nav--next { right: 0; }
+.lightbox__count { position: absolute; bottom: 26px; left: 0; right: 0; text-align: center; color: #fff; font-size: 13px; opacity: 0.8; }

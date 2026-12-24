@@ -1,0 +1,48 @@
+# 1.0.0 브랜치에 머지되면 GitHub Pages 에 샘플을 올린다.
+# 처음 한 번은 저장소 Settings → Pages → Source 를 "GitHub Actions" 로 바꿔야 한다.
+
+name: Deploy sample to Pages
+
+on:
+  push:
+    branches: ["1.0.0"]
+  workflow_dispatch:        # 수동 실행
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 동시에 하나만 배포한다. 진행 중인 배포는 끊지 않고 끝까지 보낸다
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 소스 받기
+        uses: actions/checkout@v4
+
+      - name: Pages 설정
+        id: pages
+        uses: actions/configure-pages@v5
+
+      # 크롤러는 자바스크립트를 실행하지 않으므로
+      # 제목·설명·주소를 HTML 원문에 직접 채워 넣는다.
+      - name: 공유 미리보기 채우기
+        run: node .github/fill-meta.js "${{ steps.pages.outputs.base_url }}"
+
+      # 빌드가 없는 정적 사이트라 저장소를 그대로 올린다 (.git 과 .github 는 제외됨)
+      - name: 파일 묶기
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: 배포
+        id: deployment
+        uses: actions/deploy-pages@v4
